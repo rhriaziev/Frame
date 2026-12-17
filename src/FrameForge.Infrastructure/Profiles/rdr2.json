@@ -1,0 +1,239 @@
+{
+  "id": "rdr2",
+  "name": "Red Dead Redemption 2",
+  "engine": "RAGE",
+  "steamAppId": "1174180",
+  "processNames": [ "RDR2" ],
+  "configFormat": "Xml",
+  "configLocation": {
+    "pathTemplate": "%DOCUMENTS%\\Rockstar Games\\Red Dead Redemption 2\\Settings\\system.xml"
+  },
+  "settings": [
+    {
+      "key": "graphics/textureQuality",
+      "displayName": "Texture Quality",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "kSettingLevel_Medium",
+        "Budget": "kSettingLevel_High",
+        "MidRange": "kSettingLevel_Ultra",
+        "HighEnd": "kSettingLevel_Ultra",
+        "Enthusiast": "kSettingLevel_Ultra"
+      }
+    },
+    {
+      "key": "graphics/anisotropicFiltering@value",
+      "displayName": "Anisotropic Filtering",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "2",
+        "Budget": "4",
+        "MidRange": "8",
+        "HighEnd": "16",
+        "Enthusiast": "16"
+      }
+    },
+    {
+      "key": "graphics/shadowQuality",
+      "displayName": "Shadow Quality",
+      "category": "Shadows",
+      "tierValues": {
+        "Entry": "kSettingLevel_Low",
+        "Budget": "kSettingLevel_Medium",
+        "MidRange": "kSettingLevel_High",
+        "HighEnd": "kSettingLevel_High",
+        "Enthusiast": "kSettingLevel_Ultra"
+      }
+    },
+    {
+      "key": "graphics/farShadowQuality",
+      "displayName": "Far Shadow Quality",
+      "category": "Shadows",
+      "tierValues": {
+        "Entry": "kSettingLevel_Low",
+        "Budget": "kSettingLevel_Low",
+        "MidRange": "kSettingLevel_Medium",
+        "HighEnd": "kSettingLevel_High",
+        "Enthusiast": "kSettingLevel_Ultra"
+      }
+    },
+    {
+      "key": "graphics/reflectionQuality",
+      "displayName": "Reflection Quality",
+      "category": "Lighting",
+      "tierValues": {
+        "Entry": "kSettingLevel_Low",
+        "Budget": "kSettingLevel_Low",
+        "MidRange": "kSettingLevel_Medium",
+        "HighEnd": "kSettingLevel_High",
+        "Enthusiast": "kSettingLevel_Ultra"
+      }
+    },
+    {
+      "key": "graphics/volumetricsQuality",
+      "displayName": "Volumetrics Quality",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "kSettingLevel_Low",
+        "Budget": "kSettingLevel_Medium",
+        "MidRange": "kSettingLevel_Medium",
+        "HighEnd": "kSettingLevel_High",
+        "Enthusiast": "kSettingLevel_Ultra"
+      }
+    },
+    {
+      "key": "graphics/lightingQuality",
+      "displayName": "Lighting Quality",
+      "category": "Lighting",
+      "tierValues": {
+        "Entry": "kSettingLevel_Medium",
+        "Budget": "kSettingLevel_Medium",
+        "MidRange": "kSettingLevel_High",
+        "HighEnd": "kSettingLevel_High",
+        "Enthusiast": "kSettingLevel_Ultra"
+      }
+    },
+    {
+      "key": "graphics/waterQuality",
+      "displayName": "Water Quality",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "kSettingLevel_Low",
+        "Budget": "kSettingLevel_Medium",
+        "MidRange": "kSettingLevel_Medium",
+        "HighEnd": "kSettingLevel_High",
+        "Enthusiast": "kSettingLevel_Ultra"
+      }
+    },
+    {
+      "key": "graphics/ssao",
+      "displayName": "Screen Space Ambient Occlusion",
+      "category": "Lighting",
+      "tierValues": {
+        "Entry": "kSettingLevel_Low",
+        "Budget": "kSettingLevel_Medium",
+        "MidRange": "kSettingLevel_High",
+        "HighEnd": "kSettingLevel_High",
+        "Enthusiast": "kSettingLevel_Ultra"
+      }
+    },
+    {
+      "key": "graphics/dlssIndex@value",
+      "displayName": "NVIDIA DLSS Mode",
+      "category": "Upscaling",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "0",
+        "HighEnd": "0",
+        "Enthusiast": "0"
+      }
+    },
+    {
+      "key": "graphics/fsr2Index@value",
+      "displayName": "AMD FSR 2 Mode",
+      "category": "Upscaling",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "0",
+        "HighEnd": "0",
+        "Enthusiast": "0"
+      }
+    },
+    {
+      "key": "video/screenWidth@value",
+      "displayName": "Resolution Width",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "$display.width",
+        "Budget": "$display.width",
+        "MidRange": "$display.width",
+        "HighEnd": "$display.width",
+        "Enthusiast": "$display.width"
+      }
+    },
+    {
+      "key": "video/screenHeight@value",
+      "displayName": "Resolution Height",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "$display.height",
+        "Budget": "$display.height",
+        "MidRange": "$display.height",
+        "HighEnd": "$display.height",
+        "Enthusiast": "$display.height"
+      }
+    },
+    {
+      "key": "video/vSync@value",
+      "displayName": "Vertical Sync",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "0",
+        "HighEnd": "0",
+        "Enthusiast": "0"
+      }
+    },
+    {
+      "key": "advancedGraphics/motionBlur@value",
+      "displayName": "Motion Blur",
+      "category": "Post-Processing",
+      "tierValues": {
+        "Entry": "false",
+        "Budget": "false",
+        "MidRange": "false",
+        "HighEnd": "false",
+        "Enthusiast": "true"
+      }
+    }
+  ],
+  "vramCaps": [
+    {
+      "settingKey": "graphics/textureQuality",
+      "maxVramGbExclusive": 4.5,
+      "cappedValue": "kSettingLevel_Medium"
+    },
+    {
+      "settingKey": "graphics/textureQuality",
+      "maxVramGbExclusive": 6.5,
+      "cappedValue": "kSettingLevel_High"
+    }
+  ],
+  "upscalerRules": [
+    {
+      "settingKey": "graphics/dlssIndex@value",
+      "requiredVendor": "Nvidia",
+      "requiresDlss": true,
+      "requiredGoal": "Competitive",
+      "minDisplayHeight": null,
+      "value": "3"
+    },
+    {
+      "settingKey": "graphics/dlssIndex@value",
+      "requiredVendor": "Nvidia",
+      "requiresDlss": true,
+      "requiredGoal": "Balanced",
+      "minDisplayHeight": 1440,
+      "value": "2"
+    },
+    {
+      "settingKey": "graphics/fsr2Index@value",
+      "requiredVendor": "Amd",
+      "requiresDlss": false,
+      "requiredGoal": "Competitive",
+      "minDisplayHeight": null,
+      "value": "3"
+    },
+    {
+      "settingKey": "graphics/fsr2Index@value",
+      "requiredVendor": "Amd",
+      "requiresDlss": false,
+      "requiredGoal": "Balanced",
+      "minDisplayHeight": 1440,
+      "value": "2"
+    }
+  ]
+}

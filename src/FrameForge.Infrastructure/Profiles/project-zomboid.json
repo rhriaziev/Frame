@@ -1,0 +1,176 @@
+{
+  "id": "project-zomboid",
+  "name": "Project Zomboid",
+  "engine": "LWJGL / Custom Java",
+  "steamAppId": "108600",
+  "processNames": [ "ProjectZomboid64", "ProjectZomboid32" ],
+  "configFormat": "Ini",
+  "configLocation": {
+    "pathTemplate": "%USERPROFILE%\\Zomboid\\options.ini"
+  },
+  "settings": [
+    {
+      "key": "width",
+      "displayName": "Resolution Width",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "$display.width",
+        "Budget": "$display.width",
+        "MidRange": "$display.width",
+        "HighEnd": "$display.width",
+        "Enthusiast": "$display.width"
+      }
+    },
+    {
+      "key": "height",
+      "displayName": "Resolution Height",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "$display.height",
+        "Budget": "$display.height",
+        "MidRange": "$display.height",
+        "HighEnd": "$display.height",
+        "Enthusiast": "$display.height"
+      }
+    },
+    {
+      "key": "fullScreen",
+      "displayName": "Fullscreen",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "true",
+        "Budget": "true",
+        "MidRange": "true",
+        "HighEnd": "true",
+        "Enthusiast": "true"
+      }
+    },
+    {
+      "key": "vsync",
+      "displayName": "Vertical Sync",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "false",
+        "Budget": "false",
+        "MidRange": "false",
+        "HighEnd": "false",
+        "Enthusiast": "false"
+      }
+    },
+    {
+      "key": "lightFPS",
+      "displayName": "Lighting Updates FPS",
+      "category": "Lighting",
+      "tierValues": {
+        "Entry": "15",
+        "Budget": "20",
+        "MidRange": "30",
+        "HighEnd": "45",
+        "Enthusiast": "60"
+      }
+    },
+    {
+      "key": "uiRenderFPS",
+      "displayName": "UI Render FPS",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "30",
+        "Budget": "60",
+        "MidRange": "120",
+        "HighEnd": "120",
+        "Enthusiast": "144"
+      }
+    },
+    {
+      "key": "maxTextureSize",
+      "displayName": "Max Texture Size Mode",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "2",
+        "Budget": "2",
+        "MidRange": "1",
+        "HighEnd": "1",
+        "Enthusiast": "1"
+      }
+    },
+    {
+      "key": "maxVehicleTextureSize",
+      "displayName": "Max Vehicle Texture Size Mode",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "2",
+        "Budget": "2",
+        "MidRange": "1",
+        "HighEnd": "1",
+        "Enthusiast": "1"
+      }
+    },
+    {
+      "key": "corpseShadows",
+      "displayName": "Corpse Shadows",
+      "category": "Shadows",
+      "tierValues": {
+        "Entry": "false",
+        "Budget": "false",
+        "MidRange": "true",
+        "HighEnd": "true",
+        "Enthusiast": "true"
+      }
+    },
+    {
+      "key": "puddles",
+      "displayName": "Puddles Quality",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "2",
+        "Budget": "1",
+        "MidRange": "0",
+        "HighEnd": "0",
+        "Enthusiast": "0"
+      }
+    },
+    {
+      "key": "water",
+      "displayName": "Water Quality",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "2",
+        "Budget": "1",
+        "MidRange": "0",
+        "HighEnd": "0",
+        "Enthusiast": "0"
+      }
+    },
+    {
+      "key": "bloodDecals",
+      "displayName": "Blood Decals Level",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "2",
+        "Budget": "3",
+        "MidRange": "5",
+        "HighEnd": "5",
+        "Enthusiast": "5"
+      }
+    },
+    {
+      "key": "textureCompression",
+      "displayName": "Texture Compression",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "true",
+        "Budget": "true",
+        "MidRange": "true",
+        "HighEnd": "false",
+        "Enthusiast": "false"
+      }
+    }
+  ],
+  "vramCaps": [
+    {
+      "settingKey": "textureCompression",
+      "maxVramGbExclusive": 6.0,
+      "cappedValue": "true"
+    }
+  ]
+}

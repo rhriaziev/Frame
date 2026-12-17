@@ -1,0 +1,409 @@
+<Window x:Class="FrameForge.App.Views.HudOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:FrameForge.App.ViewModels"
+        xmlns:controls="clr-namespace:FrameForge.App.Controls"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:TelemetryViewModel}"
+        Title="Frame HUD"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        FontFamily="Cascadia Mono, Cascadia Code, Consolas"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        Left="14"
+        Top="14"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        PreviewMouseWheel="OnHudMouseWheel"
+        MouseLeftButtonDown="OnDragWindow">
+  <Window.Resources>
+    <Style x:Key="HudContextMenuStyle" TargetType="ContextMenu">
+      <Setter Property="Background" Value="#111111" />
+      <Setter Property="Foreground" Value="#F5F5F5" />
+      <Setter Property="BorderBrush" Value="#2B2B2B" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="4" />
+      <Setter Property="HasDropShadow" Value="True" />
+    </Style>
+    <Style x:Key="HudMenuItemStyle" TargetType="MenuItem">
+      <Setter Property="Foreground" Value="#E5E5E5" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Padding" Value="10,6" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="MenuItem">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="3" Padding="{TemplateBinding Padding}">
+              <DockPanel>
+                <TextBlock x:Name="CheckMark" Text="•" FontSize="12" Foreground="#F5F5F5" Margin="0,0,7,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                <ContentPresenter ContentSource="Header" VerticalAlignment="Center" />
+              </DockPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+              </Trigger>
+              <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#222222" />
+                <Setter Property="Foreground" Value="#F5F5F5" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="HudSeparatorStyle" TargetType="Separator">
+      <Setter Property="Height" Value="1" />
+      <Setter Property="Margin" Value="6,4" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Separator">
+            <Border Height="1" Background="#24242C" />
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="HudPinButtonStyle" TargetType="ToggleButton">
+      <Setter Property="Width" Value="20" />
+      <Setter Property="Height" Value="20" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="ToolTip" Value="Pin HUD on screen" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToggleButton">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="5">
+              <Viewbox Width="12" Height="12" Stretch="Uniform">
+                <Path x:Name="PinPath"
+                      Width="16"
+                      Height="16"
+                      Data="M 5,2 L 11,2 L 10,6.5 L 12.5,9 L 12.5,10.5 L 3.5,10.5 L 3.5,9 L 6,6.5 Z M 8,10.5 L 8,15"
+                      Stroke="#B4B4BC"
+                      StrokeThickness="1.35"
+                      Fill="Transparent"
+                      StrokeLineJoin="Round"
+                      StrokeStartLineCap="Round"
+                      StrokeEndLineCap="Round"
+                      Opacity="0.65"
+                      RenderTransformOrigin="0.5,0.5">
+                  <Path.RenderTransform>
+                    <RotateTransform Angle="45" />
+                  </Path.RenderTransform>
+                </Path>
+              </Viewbox>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#26FFFFFF" />
+                <Setter TargetName="PinPath" Property="Stroke" Value="#FAFAFA" />
+                <Setter TargetName="PinPath" Property="Opacity" Value="1.0" />
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="PinPath" Property="Stroke" Value="#F5F5F5" />
+                <Setter TargetName="PinPath" Property="Fill" Value="#F5F5F5" />
+                <Setter TargetName="PinPath" Property="Opacity" Value="1.0" />
+                <Setter TargetName="PinPath" Property="RenderTransform">
+                  <Setter.Value>
+                    <RotateTransform Angle="0" />
+                  </Setter.Value>
+                </Setter>
+                <Setter Property="ToolTip" Value="Pinned (click to unpin)" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Window.ContextMenu>
+    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
+                 Style="{StaticResource HudContextMenuStyle}">
+      <MenuItem Header="{Binding Loc.HudMenuPin}" Style="{StaticResource HudMenuItemStyle}" IsCheckable="True" IsChecked="{Binding IsHudPinned}" />
+      <Separator Style="{StaticResource HudSeparatorStyle}" />
+      <MenuItem Header="{Binding Loc.HudMenuZoomIn}" Style="{StaticResource HudMenuItemStyle}" Command="{Binding AdjustHudScaleByCommand}" CommandParameter="0.15" />
+      <MenuItem Header="{Binding Loc.HudMenuZoomOut}" Style="{StaticResource HudMenuItemStyle}" Command="{Binding AdjustHudScaleByCommand}" CommandParameter="-0.15" />
+      <MenuItem Header="{Binding Loc.MonitorResetScale}" Style="{StaticResource HudMenuItemStyle}" Command="{Binding ResetHudScaleCommand}" />
+      <Separator Style="{StaticResource HudSeparatorStyle}" />
+      <MenuItem Header="{Binding Loc.AnchorTopLeftTip}" Style="{StaticResource HudMenuItemStyle}" IsChecked="{Binding IsAnchorTopLeft, Mode=OneWay}" Command="{Binding SetHudAnchorCommand}" CommandParameter="TopLeft" />
+      <MenuItem Header="{Binding Loc.AnchorTopCenterTip}" Style="{StaticResource HudMenuItemStyle}" IsChecked="{Binding IsAnchorTopCenter, Mode=OneWay}" Command="{Binding SetHudAnchorCommand}" CommandParameter="TopCenter" />
+      <MenuItem Header="{Binding Loc.AnchorTopRightTip}" Style="{StaticResource HudMenuItemStyle}" IsChecked="{Binding IsAnchorTopRight, Mode=OneWay}" Command="{Binding SetHudAnchorCommand}" CommandParameter="TopRight" />
+      <MenuItem Header="{Binding Loc.AnchorBottomLeftTip}" Style="{StaticResource HudMenuItemStyle}" IsChecked="{Binding IsAnchorBottomLeft, Mode=OneWay}" Command="{Binding SetHudAnchorCommand}" CommandParameter="BottomLeft" />
+      <MenuItem Header="{Binding Loc.AnchorBottomCenterTip}" Style="{StaticResource HudMenuItemStyle}" IsChecked="{Binding IsAnchorBottomCenter, Mode=OneWay}" Command="{Binding SetHudAnchorCommand}" CommandParameter="BottomCenter" />
+      <MenuItem Header="{Binding Loc.AnchorBottomRightTip}" Style="{StaticResource HudMenuItemStyle}" IsChecked="{Binding IsAnchorBottomRight, Mode=OneWay}" Command="{Binding SetHudAnchorCommand}" CommandParameter="BottomRight" />
+      <Separator Style="{StaticResource HudSeparatorStyle}" />
+      <MenuItem Header="{Binding Loc.HudMenuHide}" Style="{StaticResource HudMenuItemStyle}" Command="{Binding ToggleHudCommand}" />
+    </ContextMenu>
+  </Window.ContextMenu>
+
+  <Grid>
+    <Grid.Style>
+      <Style TargetType="Grid">
+        <Setter Property="Cursor" Value="SizeAll" />
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding IsHudPinned}" Value="True">
+            <Setter Property="Cursor" Value="Arrow" />
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+    </Grid.Style>
+    <Grid>
+      <Grid.LayoutTransform>
+        <ScaleTransform ScaleX="{Binding HudScale}" ScaleY="{Binding HudScale}" />
+      </Grid.LayoutTransform>
+      <Border CornerRadius="4"
+            Background="#080808"
+            Opacity="{Binding HudOpacity}"
+            BorderThickness="0" />
+
+    <Grid Margin="10,6">
+      <Grid.Effect>
+        <DropShadowEffect Color="#000000" BlurRadius="2.5" ShadowDepth="1" Direction="315" Opacity="0.92" />
+      </Grid.Effect>
+
+      <StackPanel Orientation="Horizontal"
+                  VerticalAlignment="Center"
+                  Visibility="{Binding IsInlineLayout, Converter={StaticResource BoolToVisibilityConverter}}">
+        <StackPanel Margin="0,0,12,0" Visibility="{Binding ShowFps, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="FPS" FontSize="9" FontWeight="SemiBold" Foreground="#A1A1AA" />
+          <TextBlock Text="{Binding FpsDisplay}" FontSize="14" FontWeight="SemiBold">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#A1A1AA" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding IsGameActive}" Value="True">
+                    <Setter Property="Foreground" Value="#34D399" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+        </StackPanel>
+
+        <StackPanel Margin="0,0,12,0" Visibility="{Binding ShowOnePercentLow, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="1% LOW" FontSize="9" FontWeight="SemiBold" Foreground="#A1A1AA" />
+          <TextBlock Text="{Binding OnePercentLowDisplay}" FontSize="13.5" FontWeight="SemiBold" Foreground="#FAFAFA" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,12,0" Visibility="{Binding ShowFrameTime, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="FRAME" FontSize="9" FontWeight="SemiBold" Foreground="#A1A1AA" />
+          <TextBlock Text="{Binding FrameTimeDisplay}" FontSize="13.5" FontWeight="Medium" Foreground="#E4E4E7" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,12,0" Visibility="{Binding ShowLatency, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="LATENCY" FontSize="9" FontWeight="SemiBold" Foreground="#A1A1AA" />
+          <TextBlock Text="{Binding PresentLatencyDisplay}" FontSize="13.5" FontWeight="Medium" Foreground="#E4E4E7" />
+        </StackPanel>
+
+        <controls:FrameTimeGraph Width="96"
+                                 Height="24"
+                                 Margin="0,0,12,0"
+                                 FrameTimes="{Binding FrameTimeCurve}"
+                                 ShowGuides="True"
+                                 ShowLabels="False"
+                                 Compact="True"
+                                 Visibility="{Binding ShowFrameTimeGraph, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+        <StackPanel Margin="0,0,12,0" Visibility="{Binding ShowGpu, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="GPU" FontSize="9" FontWeight="SemiBold" Foreground="#A1A1AA" />
+          <TextBlock Text="{Binding HudGpuCompact}" FontSize="13.5" FontWeight="Medium" Foreground="#FAFAFA" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,12,0" Visibility="{Binding ShowVram, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="VRAM" FontSize="9" FontWeight="SemiBold" Foreground="#A1A1AA" />
+          <TextBlock Text="{Binding HudVramCompact}" FontSize="13.5" FontWeight="Medium" Foreground="#E4E4E7" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,12,0" Visibility="{Binding ShowCpu, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="CPU" FontSize="9" FontWeight="SemiBold" Foreground="#A1A1AA" />
+          <TextBlock Text="{Binding HudCpuCompact}" FontSize="13.5" FontWeight="Medium" Foreground="#FAFAFA" />
+        </StackPanel>
+
+        <StackPanel Visibility="{Binding ShowRam, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="RAM" FontSize="9" FontWeight="SemiBold" Foreground="#A1A1AA" />
+          <TextBlock Text="{Binding HudRamCompact}" FontSize="13.5" FontWeight="Medium" Foreground="#E4E4E7" />
+        </StackPanel>
+
+        <ToggleButton Margin="10,0,0,0"
+                      VerticalAlignment="Center"
+                      Style="{StaticResource HudPinButtonStyle}"
+                      IsChecked="{Binding IsHudPinned}"
+                      Visibility="{Binding IsHudClickThrough, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+      </StackPanel>
+
+      <StackPanel Width="178"
+                  Visibility="{Binding IsListLayout, Converter={StaticResource BoolToVisibilityConverter}}">
+        <ToggleButton HorizontalAlignment="Right"
+                      Margin="0,-2,-2,2"
+                      Style="{StaticResource HudPinButtonStyle}"
+                      IsChecked="{Binding IsHudPinned}"
+                      Visibility="{Binding IsHudClickThrough, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+
+        <DockPanel Margin="0,1.5" Visibility="{Binding ShowFps, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="FPS" FontSize="11.5" Foreground="#B4B4BC" DockPanel.Dock="Left" />
+          <TextBlock Text="{Binding FpsDisplay}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" DockPanel.Dock="Right">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#A1A1AA" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding IsGameActive}" Value="True">
+                    <Setter Property="Foreground" Value="#34D399" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+        </DockPanel>
+
+        <DockPanel Margin="0,1.5" Visibility="{Binding ShowOnePercentLow, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="1% Low" FontSize="11.5" Foreground="#B4B4BC" DockPanel.Dock="Left" />
+          <TextBlock Text="{Binding OnePercentLowDisplay}" FontSize="12" FontWeight="SemiBold" Foreground="#FAFAFA" HorizontalAlignment="Right" DockPanel.Dock="Right" />
+        </DockPanel>
+
+        <DockPanel Margin="0,1.5" Visibility="{Binding ShowFrameTime, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="Frametime" FontSize="11.5" Foreground="#B4B4BC" DockPanel.Dock="Left" />
+          <TextBlock Text="{Binding FrameTimeDisplay}" FontSize="12" FontWeight="Medium" Foreground="#FAFAFA" HorizontalAlignment="Right" DockPanel.Dock="Right" />
+        </DockPanel>
+
+        <DockPanel Margin="0,1.5" Visibility="{Binding ShowLatency, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="Latency" FontSize="11.5" Foreground="#B4B4BC" DockPanel.Dock="Left" />
+          <TextBlock Text="{Binding PresentLatencyDisplay}" FontSize="12" FontWeight="Medium" Foreground="#FAFAFA" HorizontalAlignment="Right" DockPanel.Dock="Right" />
+        </DockPanel>
+
+        <DockPanel Margin="0,1.5" Visibility="{Binding ShowGpu, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="GPU" FontSize="11.5" Foreground="#B4B4BC" DockPanel.Dock="Left" />
+          <TextBlock Text="{Binding HudGpuCompact}" FontSize="12" FontWeight="Medium" Foreground="#FAFAFA" HorizontalAlignment="Right" DockPanel.Dock="Right" />
+        </DockPanel>
+
+        <DockPanel Margin="0,1.5" Visibility="{Binding ShowVram, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="VRAM" FontSize="11.5" Foreground="#B4B4BC" DockPanel.Dock="Left" />
+          <TextBlock Text="{Binding HudVramCompact}" FontSize="12" FontWeight="Medium" Foreground="#E4E4E7" HorizontalAlignment="Right" DockPanel.Dock="Right" />
+        </DockPanel>
+
+        <DockPanel Margin="0,1.5" Visibility="{Binding ShowCpu, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="CPU" FontSize="11.5" Foreground="#B4B4BC" DockPanel.Dock="Left" />
+          <TextBlock Text="{Binding HudCpuCompact}" FontSize="12" FontWeight="Medium" Foreground="#FAFAFA" HorizontalAlignment="Right" DockPanel.Dock="Right" />
+        </DockPanel>
+
+        <DockPanel Margin="0,1.5" Visibility="{Binding ShowRam, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock Text="RAM" FontSize="11.5" Foreground="#B4B4BC" DockPanel.Dock="Left" />
+          <TextBlock Text="{Binding HudRamCompact}" FontSize="12" FontWeight="Medium" Foreground="#E4E4E7" HorizontalAlignment="Right" DockPanel.Dock="Right" />
+        </DockPanel>
+
+        <StackPanel Margin="0,5,0,0" Visibility="{Binding ShowFrameTimeGraph, Converter={StaticResource BoolToVisibilityConverter}}">
+          <controls:FrameTimeGraph Height="34"
+                                   FrameTimes="{Binding FrameTimeCurve}"
+                                   ShowGuides="True"
+                                   ShowLabels="False"
+                                   Compact="True" />
+          <DockPanel Margin="0,3,0,0">
+            <TextBlock Text="{Binding MaxFrameTimeDisplay, StringFormat='Max {0}'}" FontSize="9.5" Foreground="#A1A1AA" DockPanel.Dock="Left" />
+            <TextBlock Text="{Binding StutterCountDisplay, StringFormat='Stutters {0}'}" FontSize="9.5" Foreground="#A1A1AA" HorizontalAlignment="Right" DockPanel.Dock="Right" />
+          </DockPanel>
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal"
+                  VerticalAlignment="Center"
+                  Visibility="{Binding IsMinimalLayout, Converter={StaticResource BoolToVisibilityConverter}}">
+        <TextBlock Text="{Binding FpsDisplay, StringFormat='{}{0} FPS'}"
+                   FontSize="12.5"
+                   FontWeight="SemiBold"
+                   Margin="0,0,10,0"
+                   Visibility="{Binding ShowFps, Converter={StaticResource BoolToVisibilityConverter}}">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock">
+              <Setter Property="Foreground" Value="#A1A1AA" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding IsGameActive}" Value="True">
+                  <Setter Property="Foreground" Value="#34D399" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+        <TextBlock Text="{Binding FrameTimeDisplay}"
+                   FontSize="12"
+                   Foreground="#E4E4E7"
+                   Margin="0,0,10,0"
+                   Visibility="{Binding ShowFrameTime, Converter={StaticResource BoolToVisibilityConverter}}" />
+        <controls:FrameTimeGraph Width="64"
+                                 Height="16"
+                                 Margin="0,0,10,0"
+                                 FrameTimes="{Binding FrameTimeCurve}"
+                                 ShowGuides="False"
+                                 ShowLabels="False"
+                                 Compact="True"
+                                 Visibility="{Binding ShowFrameTimeGraph, Converter={StaticResource BoolToVisibilityConverter}}" />
+        <TextBlock Text="{Binding HudGpuCompact, StringFormat='GPU {0}'}"
+                   FontSize="12"
+                   Foreground="#FAFAFA"
+                   Margin="0,0,10,0"
+                   Visibility="{Binding ShowGpu, Converter={StaticResource BoolToVisibilityConverter}}" />
+        <TextBlock Text="{Binding HudCpuCompact, StringFormat='CPU {0}'}"
+                   FontSize="12"
+                   Foreground="#E4E4E7"
+                   Visibility="{Binding ShowCpu, Converter={StaticResource BoolToVisibilityConverter}}" />
+        <ToggleButton Margin="8,0,0,0"
+                      VerticalAlignment="Center"
+                      Style="{StaticResource HudPinButtonStyle}"
+                      IsChecked="{Binding IsHudPinned}"
+                      Visibility="{Binding IsHudClickThrough, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+      </StackPanel>
+    </Grid>
+    </Grid>
+
+    <Border Width="12"
+            Height="12"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            Cursor="SizeNWSE"
+            Background="Transparent"
+            ToolTip="Drag to resize HUD"
+            MouseLeftButtonDown="OnResizeGripMouseDown"
+            MouseMove="OnResizeGripMouseMove"
+            MouseLeftButtonUp="OnResizeGripMouseUp"
+            LostMouseCapture="OnResizeGripLostCapture">
+      <Border.Style>
+        <Style TargetType="Border">
+          <Setter Property="Visibility" Value="Visible" />
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding IsHudPinned}" Value="True">
+              <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsHudClickThrough}" Value="True">
+              <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </Border.Style>
+      <Path Data="M 7,10 L 10,7 M 4,10 L 10,4"
+            Stroke="#A1A1AA"
+            StrokeThickness="1"
+            StrokeStartLineCap="Round"
+            StrokeEndLineCap="Round"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            Margin="0,0,2,2">
+        <Path.Style>
+          <Style TargetType="Path">
+            <Setter Property="Opacity" Value="0.35" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}" Value="True">
+                <Setter Property="Opacity" Value="0.9" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Path.Style>
+      </Path>
+    </Border>
+  </Grid>
+</Window>

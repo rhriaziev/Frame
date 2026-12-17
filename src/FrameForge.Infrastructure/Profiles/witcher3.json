@@ -1,0 +1,85 @@
+{
+  "id": "witcher3",
+  "name": "The Witcher 3: Wild Hunt",
+  "engine": "REDengine 3",
+  "steamAppId": "292030",
+  "processNames": [ "witcher3" ],
+  "configFormat": "Ini",
+  "configLocation": {
+    "pathTemplate": "%DOCUMENTS%\\The Witcher 3\\user.settings"
+  },
+  "settings": [
+    {
+      "key": "Rendering/TextureStreamingHeadsDistanceLimit",
+      "displayName": "Texture Streaming Distance",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "10",
+        "Budget": "15",
+        "MidRange": "20",
+        "HighEnd": "30",
+        "Enthusiast": "40"
+      }
+    },
+    {
+      "key": "Rendering/CascadeShadowQuality",
+      "displayName": "Shadow Quality",
+      "category": "Shadows",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "1",
+        "MidRange": "2",
+        "HighEnd": "3",
+        "Enthusiast": "3"
+      }
+    },
+    {
+      "key": "Rendering/FoliageDistanceScale",
+      "displayName": "Foliage Visibility Range",
+      "category": "World",
+      "tierValues": {
+        "Entry": "0.8",
+        "Budget": "1.0",
+        "MidRange": "1.4",
+        "HighEnd": "1.8",
+        "Enthusiast": "2.4"
+      }
+    },
+    {
+      "key": "Rendering/GrassDensity",
+      "displayName": "Grass Density",
+      "category": "World",
+      "tierValues": {
+        "Entry": "1200",
+        "Budget": "1800",
+        "MidRange": "2400",
+        "HighEnd": "3000",
+        "Enthusiast": "4200"
+      }
+    },
+    {
+      "key": "Rendering/MaxTextureAnisotropy",
+      "displayName": "Anisotropic Filtering",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "2",
+        "Budget": "4",
+        "MidRange": "8",
+        "HighEnd": "16",
+        "Enthusiast": "16"
+      }
+    },
+    {
+      "key": "PostProcess/MotionBlurPositioning",
+      "displayName": "Motion Blur",
+      "category": "Post-Processing",
+      "tierValues": {
+        "Entry": "false",
+        "Budget": "false",
+        "MidRange": "false",
+        "HighEnd": "false",
+        "Enthusiast": "true"
+      }
+    }
+  ]
+}

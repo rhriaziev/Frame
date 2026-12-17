@@ -1,0 +1,138 @@
+{
+  "id": "cyberpunk2077",
+  "name": "Cyberpunk 2077",
+  "engine": "REDengine 4",
+  "steamAppId": "1091500",
+  "processNames": [ "Cyberpunk2077" ],
+  "configFormat": "Json",
+  "configLocation": {
+    "pathTemplate": "%LOCALAPPDATA%\\CD Projekt Red\\Cyberpunk 2077\\UserSettings.json"
+  },
+  "settings": [
+    {
+      "key": "data[group_name=/graphics/basic].options[name=TextureQuality].value",
+      "displayName": "Texture Quality",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "Low",
+        "Budget": "Medium",
+        "MidRange": "High",
+        "HighEnd": "High",
+        "Enthusiast": "High"
+      }
+    },
+    {
+      "key": "data[group_name=/graphics/advanced].options[name=CascadedShadowsResolution].value",
+      "displayName": "Cascaded Shadows Resolution",
+      "category": "Shadows",
+      "tierValues": {
+        "Entry": "Low",
+        "Budget": "Medium",
+        "MidRange": "Medium",
+        "HighEnd": "High",
+        "Enthusiast": "High"
+      }
+    },
+    {
+      "key": "data[group_name=/graphics/advanced].options[name=VolumetricFogResolution].value",
+      "displayName": "Volumetric Fog Resolution",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "Low",
+        "Budget": "Medium",
+        "MidRange": "Medium",
+        "HighEnd": "High",
+        "Enthusiast": "Ultra"
+      }
+    },
+    {
+      "key": "data[group_name=/graphics/advanced].options[name=ScreenSpaceReflectionsQuality].value",
+      "displayName": "Screen Space Reflections",
+      "category": "Lighting",
+      "tierValues": {
+        "Entry": "Low",
+        "Budget": "Low",
+        "MidRange": "Medium",
+        "HighEnd": "High",
+        "Enthusiast": "Ultra"
+      }
+    },
+    {
+      "key": "data[group_name=/graphics/advanced].options[name=Anisotropy].value",
+      "displayName": "Anisotropic Filtering",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "4",
+        "Budget": "8",
+        "MidRange": "16",
+        "HighEnd": "16",
+        "Enthusiast": "16"
+      }
+    },
+    {
+      "key": "data[group_name=/graphics/basic].options[name=DLSS].value",
+      "displayName": "NVIDIA DLSS",
+      "category": "Upscaling",
+      "tierValues": {
+        "Entry": "Off",
+        "Budget": "Off",
+        "MidRange": "Off",
+        "HighEnd": "Off",
+        "Enthusiast": "Off"
+      }
+    },
+    {
+      "key": "data[group_name=/graphics/basic].options[name=FSR2].value",
+      "displayName": "AMD FSR 2",
+      "category": "Upscaling",
+      "tierValues": {
+        "Entry": "Off",
+        "Budget": "Off",
+        "MidRange": "Off",
+        "HighEnd": "Off",
+        "Enthusiast": "Off"
+      }
+    }
+  ],
+  "vramCaps": [
+    {
+      "settingKey": "data[group_name=/graphics/basic].options[name=TextureQuality].value",
+      "maxVramGbExclusive": 6.0,
+      "cappedValue": "Medium"
+    }
+  ],
+  "upscalerRules": [
+    {
+      "settingKey": "data[group_name=/graphics/basic].options[name=DLSS].value",
+      "requiredVendor": "Nvidia",
+      "requiresDlss": true,
+      "requiredGoal": "Competitive",
+      "minDisplayHeight": null,
+      "value": "Performance"
+    },
+    {
+      "settingKey": "data[group_name=/graphics/basic].options[name=DLSS].value",
+      "requiredVendor": "Nvidia",
+      "requiresDlss": true,
+      "requiredGoal": "Balanced",
+      "minDisplayHeight": null,
+      "value": "Quality"
+    },
+    {
+      "settingKey": "data[group_name=/graphics/basic].options[name=FSR2].value",
+      "requiredVendor": "Amd",
+      "requiresDlss": false,
+      "requiredGoal": "Competitive",
+      "minDisplayHeight": null,
+      "value": "Balanced"
+    },
+    {
+      "settingKey": "data[group_name=/graphics/basic].options[name=FSR2].value",
+      "requiredVendor": "Amd",
+      "requiresDlss": false,
+      "requiredGoal": "Balanced",
+      "minDisplayHeight": 1440,
+      "value": "Quality"
+    }
+  ]
+}

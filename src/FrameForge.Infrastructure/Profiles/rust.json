@@ -1,0 +1,200 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "engine": "Unity",
+  "steamAppId": "252490",
+  "processNames": [ "RustClient" ],
+  "configFormat": "Cfg",
+  "configLocation": {
+    "pathTemplate": "$installDir\\cfg\\client.cfg",
+    "relativeToInstallDir": "cfg\\client.cfg"
+  },
+  "settings": [
+    {
+      "key": "graphics.drawdistance",
+      "displayName": "Draw Distance",
+      "category": "World",
+      "tierValues": {
+        "Entry": "1000",
+        "Budget": "1200",
+        "MidRange": "1500",
+        "HighEnd": "2000",
+        "Enthusiast": "2500"
+      }
+    },
+    {
+      "key": "graphics.shadowmode",
+      "displayName": "Shadow Mode",
+      "category": "Shadows",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "1",
+        "MidRange": "2",
+        "HighEnd": "2",
+        "Enthusiast": "2"
+      }
+    },
+    {
+      "key": "graphics.shadowlights",
+      "displayName": "Shadow Lights",
+      "category": "Shadows",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "1",
+        "HighEnd": "2",
+        "Enthusiast": "3"
+      }
+    },
+    {
+      "key": "graphics.af",
+      "displayName": "Anisotropic Filtering",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "2",
+        "Budget": "4",
+        "MidRange": "8",
+        "HighEnd": "16",
+        "Enthusiast": "16"
+      }
+    },
+    {
+      "key": "graphics.lodbias",
+      "displayName": "Object Quality (LOD Bias)",
+      "category": "Geometry",
+      "tierValues": {
+        "Entry": "0.5",
+        "Budget": "0.7",
+        "MidRange": "1.0",
+        "HighEnd": "1.5",
+        "Enthusiast": "2.0"
+      }
+    },
+    {
+      "key": "graphics.parallax",
+      "displayName": "Parallax Mapping",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "1",
+        "HighEnd": "2",
+        "Enthusiast": "2"
+      }
+    },
+    {
+      "key": "graphics.contactshadows",
+      "displayName": "Contact Shadows",
+      "category": "Shadows",
+      "tierValues": {
+        "Entry": "False",
+        "Budget": "False",
+        "MidRange": "False",
+        "HighEnd": "True",
+        "Enthusiast": "True"
+      }
+    },
+    {
+      "key": "graphics.dof",
+      "displayName": "Depth of Field",
+      "category": "Post-Processing",
+      "tierValues": {
+        "Entry": "False",
+        "Budget": "False",
+        "MidRange": "False",
+        "HighEnd": "False",
+        "Enthusiast": "False"
+      }
+    },
+    {
+      "key": "graphics.dlss",
+      "displayName": "NVIDIA DLSS",
+      "category": "Upscaling",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "0",
+        "HighEnd": "0",
+        "Enthusiast": "0"
+      }
+    },
+    {
+      "key": "mesh.quality",
+      "displayName": "Mesh Quality",
+      "category": "Geometry",
+      "tierValues": {
+        "Entry": "25",
+        "Budget": "50",
+        "MidRange": "75",
+        "HighEnd": "100",
+        "Enthusiast": "100"
+      }
+    },
+    {
+      "key": "terrain.quality",
+      "displayName": "Terrain Quality",
+      "category": "World",
+      "tierValues": {
+        "Entry": "25",
+        "Budget": "50",
+        "MidRange": "75",
+        "HighEnd": "100",
+        "Enthusiast": "100"
+      }
+    },
+    {
+      "key": "tree.quality",
+      "displayName": "Tree Quality",
+      "category": "World",
+      "tierValues": {
+        "Entry": "25",
+        "Budget": "50",
+        "MidRange": "75",
+        "HighEnd": "100",
+        "Enthusiast": "100"
+      }
+    },
+    {
+      "key": "water.quality",
+      "displayName": "Water Quality",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "1",
+        "MidRange": "1",
+        "HighEnd": "2",
+        "Enthusiast": "2"
+      }
+    },
+    {
+      "key": "water.reflections",
+      "displayName": "Water Reflections",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "1",
+        "HighEnd": "2",
+        "Enthusiast": "2"
+      }
+    }
+  ],
+  "upscalerRules": [
+    {
+      "settingKey": "graphics.dlss",
+      "requiredVendor": "Nvidia",
+      "requiresDlss": true,
+      "requiredGoal": "Competitive",
+      "minDisplayHeight": null,
+      "value": "2"
+    },
+    {
+      "settingKey": "graphics.dlss",
+      "requiredVendor": "Nvidia",
+      "requiresDlss": true,
+      "requiredGoal": "Balanced",
+      "minDisplayHeight": 1440,
+      "value": "1"
+    }
+  ]
+}

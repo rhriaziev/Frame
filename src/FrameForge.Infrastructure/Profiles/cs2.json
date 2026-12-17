@@ -1,0 +1,109 @@
+{
+  "id": "cs2",
+  "name": "Counter-Strike 2",
+  "engine": "Source 2",
+  "steamAppId": "730",
+  "processNames": [ "cs2" ],
+  "configFormat": "ValveKeyValues",
+  "configLocation": {
+    "pathTemplate": "%LOCALAPPDATA%\\Counter-Strike 2\\cs2_video.txt"
+  },
+  "settings": [
+    {
+      "key": "setting.defaultres",
+      "displayName": "Resolution Width",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "$display.width",
+        "Budget": "$display.width",
+        "MidRange": "$display.width",
+        "HighEnd": "$display.width",
+        "Enthusiast": "$display.width"
+      }
+    },
+    {
+      "key": "setting.defaultresheight",
+      "displayName": "Resolution Height",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "$display.height",
+        "Budget": "$display.height",
+        "MidRange": "$display.height",
+        "HighEnd": "$display.height",
+        "Enthusiast": "$display.height"
+      }
+    },
+    {
+      "key": "setting.msaa_samples",
+      "displayName": "Multisampling Anti-Aliasing",
+      "category": "Anti-Aliasing",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "2",
+        "MidRange": "4",
+        "HighEnd": "4",
+        "Enthusiast": "8"
+      }
+    },
+    {
+      "key": "setting.csm_max_shadow_dist_override",
+      "displayName": "Global Shadow Quality",
+      "category": "Shadows",
+      "tierValues": {
+        "Entry": "1",
+        "Budget": "1",
+        "MidRange": "2",
+        "HighEnd": "3",
+        "Enthusiast": "3"
+      }
+    },
+    {
+      "key": "setting.mat_texture_filtering_mode",
+      "displayName": "Texture Filtering Mode",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "1",
+        "Budget": "2",
+        "MidRange": "3",
+        "HighEnd": "4",
+        "Enthusiast": "4"
+      }
+    },
+    {
+      "key": "setting.shader_detail",
+      "displayName": "Shader Detail",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "0",
+        "HighEnd": "1",
+        "Enthusiast": "1"
+      }
+    },
+    {
+      "key": "setting.r_particle_detail",
+      "displayName": "Particle Detail",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "1",
+        "HighEnd": "2",
+        "Enthusiast": "3"
+      }
+    },
+    {
+      "key": "setting.r_aoproxy_enable",
+      "displayName": "Ambient Occlusion",
+      "category": "Lighting",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "1",
+        "HighEnd": "1",
+        "Enthusiast": "1"
+      }
+    }
+  ]
+}

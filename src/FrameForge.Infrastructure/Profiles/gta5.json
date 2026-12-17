@@ -1,0 +1,140 @@
+{
+  "id": "gta5",
+  "name": "Grand Theft Auto V",
+  "engine": "RAGE",
+  "steamAppId": "271590",
+  "processNames": [ "GTA5", "GTA5_Enhanced" ],
+  "configFormat": "Xml",
+  "configLocation": {
+    "pathTemplate": "%DOCUMENTS%\\Rockstar Games\\GTA V\\settings.xml"
+  },
+  "settings": [
+    {
+      "key": "graphics/TextureQuality@value",
+      "displayName": "Texture Quality",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "1",
+        "MidRange": "2",
+        "HighEnd": "2",
+        "Enthusiast": "2"
+      }
+    },
+    {
+      "key": "graphics/ShadowQuality@value",
+      "displayName": "Shadow Quality",
+      "category": "Shadows",
+      "tierValues": {
+        "Entry": "1",
+        "Budget": "1",
+        "MidRange": "2",
+        "HighEnd": "3",
+        "Enthusiast": "3"
+      }
+    },
+    {
+      "key": "graphics/ReflectionQuality@value",
+      "displayName": "Reflection Quality",
+      "category": "Lighting",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "1",
+        "MidRange": "2",
+        "HighEnd": "3",
+        "Enthusiast": "3"
+      }
+    },
+    {
+      "key": "graphics/ShaderQuality@value",
+      "displayName": "Shader Quality",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "1",
+        "MidRange": "2",
+        "HighEnd": "2",
+        "Enthusiast": "2"
+      }
+    },
+    {
+      "key": "graphics/WaterQuality@value",
+      "displayName": "Water Quality",
+      "category": "Effects",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "1",
+        "MidRange": "2",
+        "HighEnd": "2",
+        "Enthusiast": "2"
+      }
+    },
+    {
+      "key": "graphics/GrassQuality@value",
+      "displayName": "Grass Quality",
+      "category": "World",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "1",
+        "HighEnd": "2",
+        "Enthusiast": "3"
+      }
+    },
+    {
+      "key": "graphics/AnisotropicFiltering@value",
+      "displayName": "Anisotropic Filtering",
+      "category": "Textures",
+      "tierValues": {
+        "Entry": "2",
+        "Budget": "4",
+        "MidRange": "8",
+        "HighEnd": "16",
+        "Enthusiast": "16"
+      }
+    },
+    {
+      "key": "graphics/MSAA@value",
+      "displayName": "MSAA",
+      "category": "Anti-Aliasing",
+      "tierValues": {
+        "Entry": "0",
+        "Budget": "0",
+        "MidRange": "2",
+        "HighEnd": "4",
+        "Enthusiast": "8"
+      }
+    },
+    {
+      "key": "video/ScreenWidth@value",
+      "displayName": "Resolution Width",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "$display.width",
+        "Budget": "$display.width",
+        "MidRange": "$display.width",
+        "HighEnd": "$display.width",
+        "Enthusiast": "$display.width"
+      }
+    },
+    {
+      "key": "video/ScreenHeight@value",
+      "displayName": "Resolution Height",
+      "category": "Display",
+      "tierValues": {
+        "Entry": "$display.height",
+        "Budget": "$display.height",
+        "MidRange": "$display.height",
+        "HighEnd": "$display.height",
+        "Enthusiast": "$display.height"
+      }
+    }
+  ],
+  "vramCaps": [
+    {
+      "settingKey": "graphics/TextureQuality@value",
+      "maxVramGbExclusive": 4.0,
+      "cappedValue": "1"
+    }
+  ]
+}
