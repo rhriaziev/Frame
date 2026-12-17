@@ -19,18 +19,6 @@ Standalone Windows x64 installer (`Frame-Setup.exe`) is available on the [Releas
 - **Telemetry & HUD overlay**: samples NVML GPU load/temp/clocks, CPU/RAM metrics, and optional ETW kernel frame pacing (`Present` latency, `1% Low`, stutter spikes), with a lockable, resizable borderless overlay.
 - **RU / EN UI**: runtime language toggle persisted in user settings.
 
-## Supported games
-
-Bundled JSON profiles live in `src/FrameForge.Infrastructure/Profiles/`:
-
-- Red Dead Redemption 2 (`Xml`)
-- Counter-Strike 2 (`ValveKeyValues`)
-- Cyberpunk 2077 (`Json`)
-- Grand Theft Auto V (`Xml`)
-- Rust (`Cfg`)
-- The Witcher 3: Wild Hunt (`Ini`)
-- Project Zomboid (`Ini`)
-
 ## Structure
 
 - `src/FrameForge.Core` — hardware scoring, rule engine, config adapters, session analyzer
